@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Doku Pet · Tienda para mascotas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= MODAL PRODUCTO ================= -->
+<div id="modal-producto" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="cerrarModal()">✕</span>
+    <img id="modal-img" src="" alt="">
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+    <p class="modal-precio" id="modal-precio"></p>
+    <button id="modal-btn" class="btn-carrito">🛒 Añadir al carrito</button>
+  </div>
+</div>
+
+<!-- ================= CARRITO ================= -->
+<div id="carrito-btn" onclick="toggleCarrito()">🛒 <span id="carrito-count">0</span></div>
+
+<div id="carrito-panel">
+  <h3>Tu carrito</h3>
+  <div id="carrito-items"></div>
+  <div class="carrito-total">Total: $ <span id="carrito-total">0</span></div>
+  <button class="btn-carrito-wsp" onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button>
+  <button class="btn-carrito-mp" onclick="pagarMercadoPago()">
+  💳 Pagar ahora con Mercado Pago
+</button>
+
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-content">
+    <img src="imagenes/Doku foto web.png" alt="Doku Pet" class="hero-logo">
+    <h1>Doku Pet</h1>
+    <p>Todo lo que tu mascota necesita 🐶🐱</p>
+    <button id="btnCatalogo" class="hero-btn">Ver productos</button>
+  </div>
+</section>
+
+<!-- ================= CONTENIDO ================= -->
+<div id="contenido">
+
+<!-- ================= FILTROS ================= -->
+<div class="filtros-container">
+  <button class="btn-filtros" onclick="toggleFiltros()">☰ Categorías</button>
+  <div id="panelFiltros" class="panel-filtros">
+    <button onclick="filtrar('todos')">Todos</button>
+    <button onclick="filtrar('perros')">Perros</button>
+    <button onclick="filtrar('gatos')">Gatos</button>
+    <button onclick="filtrar('cepillos-higiene')">Cepillos e higiene</button>
+    <button onclick="filtrar('comederos-bebederos')">Comederos y bebederos</button>
+    <button onclick="filtrar('rascadores')">Rascadores</button>
+  </div>
+</div>
+
+<!-- ================= CATÁLOGO ================= -->
+<section id="catalogo" class="catalogo-scroll">
+
+<!-- CEPILLOS E HIGIENE -->
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/cepillo doble c puas grandes.png">
+    <h3>Cepillo doble púas grandes</h3>
+    <p class="desc">Ideal para pelo largo</p>
+    <p class="precio">$ 6.500</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Cepillo doble púas grandes', 6500)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/cepillo para perro y gato.png">
+    <h3>Cepillo para perro y gato</h3>
+    <p class="desc">Uso diario</p>
+    <p class="precio">$ 5.800</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Cepillo para perro y gato', 5800)">🛒 Añadir</button>
+  </div>
+  <!-- ================= PERROS ================= -->
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/ken l perro light.png">
+  <h3>Ken L Perro Light</h3>
+  <p class="desc">Adultos · Control de peso</p>
+  <p class="precio">$ 12.500</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Ken L Perro Light', 12500)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/ken l perro premium cachorro.png">
+  <h3>Ken L Cachorro Premium</h3>
+  <p class="desc">Crecimiento saludable</p>
+  <p class="precio">$ 13.800</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Ken L Cachorro Premium', 13800)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/royal canin perro maxi mini.png">
+  <h3>Royal Canin Maxi / Mini</h3>
+  <p class="desc">Perros adultos</p>
+  <p class="precio">$ 29.000</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Royal Canin Maxi Mini', 29000)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/royal canin perro medium adult.png">
+  <h3>Royal Canin Medium Adult</h3>
+  <p class="desc">Adultos · Tamaño medio</p>
+  <p class="precio">$ 31.000</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Royal Canin Medium Adult', 31000)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/royal canin perro mini adulto.png">
+  <h3>Royal Canin Mini Adulto</h3>
+  <p class="desc">Razas pequeñas</p>
+  <p class="precio">$ 28.500</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Royal Canin Mini Adulto', 28500)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/royal canin perro mini puppy.png">
+  <h3>Royal Canin Mini Puppy</h3>
+  <p class="desc">Cachorros</p>
+  <p class="precio">$ 27.900</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Royal Canin Mini Puppy', 27900)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/sieger perro adulto.png">
+  <h3>Sieger Adulto</h3>
+  <p class="desc">Alta digestibilidad</p>
+  <p class="precio">$ 11.900</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Sieger Adulto', 11900)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/sieger perro cachorro mini.png">
+  <h3>Sieger Cachorro Mini</h3>
+  <p class="desc">Razas pequeñas</p>
+  <p class="precio">$ 12.300</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Sieger Cachorro Mini', 12300)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="perros">
+  <img src="imagenes/perros/sieger perro mediano y grande.png">
+  <h3>Sieger Mediano y Grande</h3>
+  <p class="desc">Perros adultos</p>
+  <p class="precio">$ 12.900</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Sieger Mediano y Grande', 12900)">🛒 Añadir</button>
+</div>
+<!-- ================= GATOS ================= -->
+
+<div class="product-card" data-category="gatos">
+  <img src="imagenes/gatos/agility para gato adultos.png">
+  <h3>Agility Gato Adulto</h3>
+  <p class="desc">Nutrición balanceada</p>
+  <p class="precio">$ 9.800</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Agility Gato Adulto', 9800)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="gatos">
+  <img src="imagenes/gatos/agility para gato cachorros.png">
+  <h3>Agility Gato Cachorro</h3>
+  <p class="desc">Crecimiento sano</p>
+  <p class="precio">$ 10.200</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Agility Gato Cachorro', 10200)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="gatos">
+  <img src="imagenes/gatos/agility para gato con problemas urinarios .png">
+  <h3>Agility Urinario</h3>
+  <p class="desc">Cuidado urinario</p>
+  <p class="precio">$ 11.500</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Agility Gato Urinario', 11500)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="gatos">
+  <img src="imagenes/gatos/ken l gatos adultos .png">
+  <h3>Ken L Gatos Adultos</h3>
+  <p class="desc">Sabor pollo</p>
+  <p class="precio">$ 8.900</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Ken L Gatos Adultos', 8900)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="gatos">
+  <img src="imagenes/gatos/ken l gatos mini .png">
+  <h3>Ken L Gatos Mini</h3>
+  <p class="desc">Croqueta pequeña</p>
+  <p class="precio">$ 8.500</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Ken L Gatos Mini', 8500)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="gatos">
+  <img src="imagenes/gatos/royal canin gatitos y mama.png">
+  <h3>Royal Canin Gatitos y Mamá</h3>
+  <p class="desc">Gestación y lactancia</p>
+  <p class="precio">$ 34.000</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Royal Canin Gatitos y Mamá', 34000)">🛒 Añadir</button>
+</div>
+
+<div class="product-card" data-category="gatos">
+  <img src="imagenes/gatos/royal canin gatitos.png">
+  <h3>Royal Canin Gatitos</h3>
+  <p class="desc">Crecimiento saludable</p>
+  <p class="precio">$ 33.500</p>
+  <button class="btn-carrito" onclick="agregarAlCarrito('Royal Canin Gatitos', 33500)">🛒 Añadir</button>
+</div>
+
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/enjuague perro osspret efecto lacio 250cm3.png">
+    <h3>Enjuague Ospret efecto lacio</h3>
+    <p class="desc">250 cm³</p>
+    <p class="precio">$ 6.900</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Enjuague Ospret efecto lacio', 6900)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/espuma seca para perros y gatos.png">
+    <h3>Espuma seca</h3>
+    <p class="desc">Limpieza sin agua</p>
+    <p class="precio">$ 6.300</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Espuma seca', 6300)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/perfume para perros y gatos osspret.png">
+    <h3>Perfume Ospret</h3>
+    <p class="desc">Perros y gatos</p>
+    <p class="precio">$ 5.500</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Perfume Ospret', 5500)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/rasqueta silicona perro y gato .png">
+    <h3>Rasqueta silicona</h3>
+    <p class="desc">Masaje y limpieza</p>
+    <p class="precio">$ 4.900</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Rasqueta silicona', 4900)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/shampoo perro ospret 250cm3.png">
+    <h3>Shampoo Ospret</h3>
+    <p class="desc">250 cm³</p>
+    <p class="precio">$ 7.200</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Shampoo Ospret', 7200)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/shampoo perro ospret aloe y avena 250cm3.png">
+    <h3>Shampoo Ospret Aloe y Avena</h3>
+    <p class="desc">250 cm³</p>
+    <p class="precio">$ 7.200</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Shampoo Ospret Aloe y Avena', 7200)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="cepillos-higiene">
+    <img src="imagenes/cepillos e higiene/shampoo perro ospret perfumado mix frutal 250cm3.png">
+    <h3>Shampoo Ospret Mix Frutal</h3>
+    <p class="desc">250 cm³</p>
+    <p class="precio">$ 7.200</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Shampoo Ospret Mix Frutal', 7200)">🛒 Añadir</button>
+  </div>
+
+  <!-- ================= COMEDEROS Y BEBEDEROS ================= -->
+
+  <div class="product-card" data-category="comederos-bebederos">
+    <img src="imagenes/comederos y bebederos/bebedero automatico.png">
+    <h3>Bebedero automático</h3>
+    <p class="desc">Agua siempre disponible</p>
+    <p class="precio">$ 12.000</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Bebedero automático', 12000)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="comederos-bebederos">
+    <img src="imagenes/comederos y bebederos/bebedero portatil.png">
+    <h3>Bebedero portátil</h3>
+    <p class="desc">Ideal para paseos</p>
+    <p class="precio">$ 6.800</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Bebedero portátil', 6800)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="comederos-bebederos">
+    <img src="imagenes/comederos y bebederos/comedero automatico.png">
+    <h3>Comedero automático</h3>
+    <p class="desc">Práctico y cómodo</p>
+    <p class="precio">$ 9.500</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Comedero automático', 9500)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="comederos-bebederos">
+    <img src="imagenes/comederos y bebederos/comedero bebedero mediano .png">
+    <h3>Comedero bebedero mediano</h3>
+    <p class="desc">Uso diario</p>
+    <p class="precio">$ 5.200</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Comedero bebedero mediano', 5200)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="comederos-bebederos">
+    <img src="imagenes/comederos y bebederos/comedero bebedero pequeño.png">
+    <h3>Comedero bebedero pequeño</h3>
+    <p class="desc">Porciones chicas</p>
+    <p class="precio">$ 4.700</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Comedero bebedero pequeño', 4700)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="comederos-bebederos">
+    <img src="imagenes/comederos y bebederos/comedero gato c oreja.png">
+    <h3>Comedero gato con oreja</h3>
+    <p class="desc">Diseño ergonómico</p>
+    <p class="precio">$ 4.300</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Comedero gato con oreja', 4300)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="comederos-bebederos">
+    <img src="imagenes/comederos y bebederos/tazon comedero bebedero gatos 200ml.png">
+    <h3>Tazón comedero gatos 200ml</h3>
+    <p class="desc">Ideal para gatos</p>
+    <p class="precio">$ 3.900</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Tazón comedero gatos 200ml', 3900)">🛒 Añadir</button>
+  </div>
+
+  <!-- ================= RASCADORES ================= -->
+
+  <div class="product-card" data-category="rascadores">
+    <img src="imagenes/rascadores/rascador arco con pelotas.png">
+    <h3>Rascador arco con pelotas</h3>
+    <p class="desc">Juego y rascado</p>
+    <p class="precio">$ 21.000</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Rascador arco con pelotas', 21000)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="rascadores">
+    <img src="imagenes/rascadores/rascador cilindro.png">
+    <h3>Rascador cilindro</h3>
+    <p class="desc">Cartón prensado</p>
+    <p class="precio">$ 18.000</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Rascador cilindro', 18000)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="rascadores">
+    <img src="imagenes/rascadores/rascador con pelotas.png">
+    <h3>Rascador con pelotas</h3>
+    <p class="desc">Estimula el juego</p>
+    <p class="precio">$ 19.500</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Rascador con pelotas', 19500)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="rascadores">
+    <img src="imagenes/rascadores/rascador pesado.png">
+    <h3>Rascador pesado</h3>
+    <p class="desc">Más estabilidad</p>
+    <p class="precio">$ 24.000</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Rascador pesado', 24000)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="rascadores">
+    <img src="imagenes/rascadores/rascador sinfin.png">
+    <h3>Rascador sinfín</h3>
+    <p class="desc">Diseño circular</p>
+    <p class="precio">$ 17.500</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Rascador sinfín', 17500)">🛒 Añadir</button>
+  </div>
+
+  <div class="product-card" data-category="rascadores">
+    <img src="imagenes/rascadores/rascador vainilla.png">
+    <h3>Rascador aroma vainilla</h3>
+    <p class="desc">Aroma atractivo</p>
+    <p class="precio">$ 16.800</p>
+    <button class="btn-carrito" onclick="agregarAlCarrito('Rascador vainilla', 16800)">🛒 Añadir</button>
+  </div>
+
+</section>
+
+<!-- INFO -->
+<section class="info">
+  <h3>🐾 Sobre Doku Pet</h3>
+  <p>✔ Productos seleccionados para perros y gatos</p>
+  <p>✔ Atención personalizada</p>
+  <p>✔ Pedidos simples por WhatsApp</p>
+</section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
